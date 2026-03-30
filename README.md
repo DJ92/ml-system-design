@@ -1,263 +1,40 @@
 # ML System Design
 
-> Production-grade system designs for machine learning applications at scale.
+> Production-grade system designs for ranking, retrieval, recommendation, and ML platform workflows.
 
-This repository contains comprehensive system design documents for building real-world ML systems, with focus on recommendation systems, search, ranking, and personalization.
+This repository focuses on end-to-end ML system design: how models, features, serving paths, observability, and rollout strategies fit together when the target is a real product rather than a notebook demo.
 
-## 🎯 Purpose
-
-Demonstrate **end-to-end ML system design** capabilities:
-- **Scale**: Handle millions of users, billions of items
-- **Latency**: Real-time inference (<100ms P99)
-- **Quality**: Balance offline metrics ↔ online impact
-- **Reliability**: Production-grade serving, monitoring, debugging
-- **Trade-offs**: Explicit design decisions with rationale
-
-## 📂 System Designs
+## Current Designs
 
 ### 1. News Feed Ranking System
-**Problem**: Rank billions of posts for personalized news feeds (Facebook, Twitter, LinkedIn style)
 
-**Challenges**:
-- Real-time personalization at scale (100M+ DAU)
-- Fresh content vs relevance trade-off
-- Engagement metrics vs user experience
-- Multi-objective optimization (engagement, safety, diversity)
+Personalized feed ranking at 100M+ DAU scale with two-stage retrieval, ranking, feature stores, and experimentation loops.
 
 [→ View Design](designs/01-newsfeed-ranking.md)
 
-**Key Components**:
-- Two-stage retrieval + ranking pipeline
-- Point-wise/pair-wise/list-wise ranking models
-- Feature engineering (user, item, context, interactions)
-- Online learning with delayed feedback
-- A/B testing framework
+### 2. Commerce Recommendation Stack
 
----
+Companion architecture for the first-wave applied systems projects: two-tower candidate generation, DCN/DCN-V2 ranking, online features, ONNX serving, and rollout strategy.
 
-### 2. Video Recommendation System
-**Problem**: Recommend videos to maximize watch time (YouTube, TikTok, Netflix style)
+[→ View Design](designs/02-commerce-recommendation-stack.md)
 
-**Challenges**:
-- Billion-scale candidate generation
-- Session-based modeling (sequential behavior)
-- Cold start (new users, new videos)
-- Filter bubbles vs diversity
-- Latency constraints (<50ms P99)
+## What These Designs Emphasize
 
-[→ View Design](designs/02-video-recommendations.md)
+- Scale and latency budgets that force concrete design trade-offs
+- Separation of retrieval, ranking, and serving responsibilities
+- Feature freshness, online inference, and fallback behavior
+- Evaluation paths that connect offline metrics to launch decisions
+- Observability, rollout, and operational safety for ML systems
 
-**Key Components**:
-- Candidate generation (collaborative filtering, content-based, hybrid)
-- Two-tower neural models for retrieval
-- Multi-gate mixture of experts (MMoE) for ranking
-- Approximate nearest neighbor search (FAISS, ScaNN)
-- Online serving with caching strategies
+## Planned Next Designs
 
----
+- Search ranking
+- Real-time bidding
+- Fraud and risk decisioning
+- Explore/exploit recommendation systems
+- Embedding-based retrieval
 
-### 3. Search Ranking System
-**Problem**: Rank search results for relevance (Google, Amazon, Airbnb style)
-
-**Challenges**:
-- Query understanding and rewriting
-- Billions of documents, sub-second latency
-- Personalization vs universal relevance
-- Learning to rank with sparse labels
-- Position bias in click data
-
-[→ View Design](designs/03-search-ranking.md)
-
-**Key Components**:
-- Query processing pipeline (NER, intent classification, spell correction)
-- Inverted index + vector search hybrid retrieval
-- Learning-to-rank models (LambdaMART, LambdaRank)
-- Click model for position bias correction
-- Query auto-complete and suggestions
-
----
-
-### 4. Real-Time Bidding System
-**Problem**: Ad auction and ranking for real-time bidding (Google Ads, Facebook Ads style)
-
-**Challenges**:
-- Sub-10ms latency for bid requests
-- Multi-objective optimization (CTR, CVR, revenue)
-- Budget pacing and delivery
-- Cold start for new campaigns
-- Fraud detection
-
-[→ View Design](designs/04-rtb-ad-system.md)
-
-**Key Components**:
-- Real-time prediction (CTR, CVR models)
-- Auction mechanism (second-price, VCG)
-- Budget pacing algorithms
-- Feature store with low-latency lookup
-- Real-time bidding infrastructure
-
----
-
-### 5. Fraud Detection System
-**Problem**: Detect fraudulent transactions in real-time (Stripe, PayPal style)
-
-**Challenges**:
-- Extreme class imbalance (0.01-1% fraud rate)
-- Adversarial environment (fraudsters adapt)
-- Real-time decision (<100ms)
-- Explainability for manual review
-- False positives hurt UX
-
-[→ View Design](designs/05-fraud-detection.md)
-
-**Key Components**:
-- Multi-model ensemble (XGBoost, neural networks, rules)
-- Graph-based features (device networks, velocity checks)
-- Real-time feature computation
-- Feedback loop with fraud analyst labels
-- A/B testing framework for model updates
-
----
-
-### 6. Personalized Email Ranking
-**Problem**: Rank emails to prioritize important messages (Gmail, Outlook style)
-
-**Challenges**:
-- Cold start for new senders
-- Concept drift (importance changes over time)
-- Privacy constraints (can't use email content)
-- Multi-device synchronization
-- User control vs automation
-
-[→ View Design](designs/06-email-ranking.md)
-
-**Key Components**:
-- Sender reputation features
-- User engagement signals (opens, replies, deletes)
-- Time-decay features
-- Neural ranking model
-- User-controllable filters and rules
-
----
-
-### 7. Recommendation System with Exploration
-**Problem**: Balance exploitation (show what users like) vs exploration (discover new interests)
-
-**Challenges**:
-- Exploration/exploitation trade-off
-- Filter bubbles and echo chambers
-- Diversity vs relevance
-- Long-term user satisfaction
-- Measurement (short-term metrics vs long-term value)
-
-[→ View Design](designs/07-explore-exploit-recsys.md)
-
-**Key Components**:
-- Multi-armed bandit algorithms (ε-greedy, Thompson sampling, UCB)
-- Contextual bandits for personalization
-- Diversity injection strategies
-- Long-term value modeling
-- A/B testing for exploration strategies
-
----
-
-### 8. Embedding-Based Retrieval System
-**Problem**: Build semantic search with embeddings (Semantic Scholar, Notion style)
-
-**Challenges**:
-- Training embeddings at scale
-- Approximate nearest neighbor search (billion-scale)
-- Embedding drift over time
-- Multi-modal embeddings (text, images, code)
-- Online vs offline indexing
-
-[→ View Design](designs/08-embedding-retrieval.md)
-
-**Key Components**:
-- Two-tower model training (contrastive learning)
-- Hard negative mining
-- FAISS / ScaNN for ANN search
-- Online index updates
-- Hybrid retrieval (embeddings + keywords)
-
----
-
-## 🛠 Common Components
-
-All designs include:
-
-### Data Pipeline
-- **Offline**: Batch feature engineering (Spark, BigQuery)
-- **Nearline**: Streaming aggregations (Kafka, Flink)
-- **Online**: Real-time feature computation (feature store)
-
-### Model Training
-- **Data collection**: Logging, sampling strategies
-- **Feature engineering**: User, item, context, cross features
-- **Model architecture**: Neural networks, GBDTs, ensembles
-- **Training**: Distributed training, hyperparameter tuning
-- **Evaluation**: Offline metrics, online A/B tests
-
-### Model Serving
-- **Prediction service**: TensorFlow Serving, TorchServe, custom
-- **Feature store**: Low-latency feature lookup
-- **Caching**: Multi-level caching (model, features, predictions)
-- **Fallback**: Graceful degradation on failures
-
-### Monitoring & Debugging
-- **Metrics**: Prediction latency, throughput, error rates
-- **Model quality**: Online metrics (CTR, conversion, engagement)
-- **Alerting**: Anomaly detection on key metrics
-- **Debugging**: Logging, tracing, reproducibility
-
-### Experimentation
-- **A/B testing**: Treatment assignment, metric tracking
-- **Analysis**: Statistical significance, confidence intervals
-- **Iteration**: Feature launches, model updates
-
----
-
-## 📊 Design Template
-
-Each design follows this structure:
-
-```markdown
-# System Name
-
-## 1. Problem Statement
-- Functional requirements
-- Non-functional requirements (scale, latency, consistency)
-- Constraints
-
-## 2. Architecture Overview
-- High-level diagram
-- Key components
-- Data flow
-
-## 3. Data Pipeline
-- Offline batch processing
-- Nearline streaming
-- Online real-time
-
-## 4. Model Design
-- Candidate generation (retrieval)
-- Ranking model
-- Multi-objective optimization
-
-## 5. Feature Engineering
-- User features
-- Item features
-- Context features
-- Interaction features
-
-## 6. Training Pipeline
-- Data collection
-- Sampling strategies
-- Training infrastructure
-- Evaluation metrics
-
-## 7. Serving Infrastructure
-- Prediction service
+These are intentionally listed as planned until the design documents are fully written and reviewed.
 - Feature store
 - Caching strategy
 - Latency optimization
