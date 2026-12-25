@@ -12,6 +12,9 @@
 - **Safety**: Filter spam, harmful content, misinformation
 
 ### Non-Functional Requirements
+
+These are design targets, not measured results.
+
 - **Scale**: 100M+ daily active users (DAU)
 - **Load**: 10B+ posts generated daily
 - **Latency**: < 100ms P99 for feed generation

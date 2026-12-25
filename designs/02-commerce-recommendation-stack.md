@@ -14,6 +14,8 @@
 
 ### Non-Functional Requirements
 
+These are design targets, not measured results.
+
 - Scale: tens of millions of users and a catalog with millions of products
 - Latency: candidate generation plus ranking within a sub-100ms P99 target
 - Availability: 99.9%+ for core ranking paths
