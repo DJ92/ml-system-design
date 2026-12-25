@@ -1,6 +1,6 @@
 # ML System Design
 
-> Production-grade system designs for ranking, retrieval, recommendation, and ML platform workflows.
+> Written system designs for ranking, retrieval, recommendation, and ML platform workflows.
 
 This repository focuses on end-to-end ML system design: how models, features, serving paths, observability, and rollout strategies fit together when the target is a real product rather than a notebook demo.
 
@@ -8,7 +8,7 @@ This repository focuses on end-to-end ML system design: how models, features, se
 
 ### 1. News Feed Ranking System
 
-Personalized feed ranking at 100M+ DAU scale with two-stage retrieval, ranking, feature stores, and experimentation loops.
+Personalized feed ranking, designed for 100M+ DAU, with two-stage retrieval, ranking, feature stores, and experimentation loops.
 
 [→ View Design](designs/01-newsfeed-ranking.md)
 
@@ -35,25 +35,6 @@ Companion architecture for the first-wave applied systems projects: two-tower ca
 - Embedding-based retrieval
 
 These are intentionally listed as planned until the design documents are fully written and reviewed.
-- Feature store
-- Caching strategy
-- Latency optimization
-
-## 8. Monitoring & Debugging
-- Key metrics
-- Alerting
-- Debugging tools
-
-## 9. A/B Testing
-- Experiment design
-- Metric tracking
-- Launch criteria
-
-## 10. Trade-offs & Alternatives
-- Design decisions
-- Considered alternatives
-- Future improvements
-```
 
 ---
 

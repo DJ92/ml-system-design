@@ -399,6 +399,8 @@ STRATEGY = 'data_parallel'
 
 ### Offline Evaluation Metrics
 
+Example values to show the format, not measured results:
+
 ```python
 metrics = {
     'AUC': 0.78,           # Area under ROC curve
@@ -542,6 +544,8 @@ def diversify(ranked_posts, top_k=50, lambda_param=0.7):
 ## 10. Monitoring & Debugging
 
 ### Key Metrics Dashboard
+
+Example values to show the format, not measured results.
 
 **Online Metrics** (Real-time):
 ```python
