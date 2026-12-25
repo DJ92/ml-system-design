@@ -141,7 +141,7 @@ These are intentionally listed as planned until the design documents are fully w
 ## 📫 Contact
 
 - GitHub: [@DJ92](https://github.com/DJ92)
-- Blog: [dj92.github.io/interview-notes](https://dj92.github.io/interview-notes)
+- Blog: [dj92.github.io/tech-notes](https://dj92.github.io/tech-notes)
 
 ---
 
