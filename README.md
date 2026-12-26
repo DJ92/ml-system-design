@@ -69,28 +69,26 @@ These are intentionally listed as planned until the design documents are fully w
 
 ---
 
-## 💡 Interview Prep Tips
+## Common Design Questions
 
-### Common Questions
-
-**"Design a recommendation system for [X]"**
+**Where do you start with a recommendation system?**
 1. Clarify requirements (users, items, scale, latency)
 2. Sketch two-stage pipeline (retrieval + ranking)
 3. Discuss data collection and features
 4. Cover online serving architecture
 5. Mention monitoring and A/B testing
 
-**"How would you handle cold start?"**
+**How do you handle cold start?**
 - New users: Demographics, onboarding quiz, trending items
 - New items: Content-based features, creator history, exploration
 - Hybrid: Blend cold-start strategies with collaborative filtering
 
-**"How do you balance multiple objectives?"**
+**How do you balance multiple objectives?**
 - Multi-task learning (shared bottom + task-specific towers)
 - Weighted combination with learned/manual weights
 - Constrained optimization (maximize X subject to Y > threshold)
 
-**"How do you deal with scalability?"**
+**How do you scale retrieval and ranking?**
 - Two-stage retrieval (cast wide net, then rank top-k)
 - Approximate nearest neighbor search (FAISS, ScaNN)
 - Caching at multiple levels
@@ -117,12 +115,6 @@ These are intentionally listed as planned until the design documents are fully w
 ---
 
 ## 🚀 How to Use This Repository
-
-**For Interviews**:
-1. Read design docs to understand patterns
-2. Practice whiteboarding the architectures
-3. Focus on trade-offs and alternatives
-4. Prepare to deep-dive on any component
 
 **For Learning**:
 1. Implement simplified versions
